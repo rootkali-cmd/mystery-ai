@@ -1,0 +1,543 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DARK HORROR THEME - Only dark mode for this mysterious experience */
+:root {
+  --button-outline: rgba(255,255,255, .08);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 8;
+  --elevate-1: rgba(255,255,255, .03);
+  --elevate-2: rgba(255,255,255, .06);
+  
+  /* Deep dark backgrounds */
+  --background: 0 0% 2%;
+  --foreground: 0 0% 90%;
+  --border: 0 0% 12%;
+  
+  /* Cards with subtle visibility */
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 88%;
+  --card-border: 0 0% 10%;
+  
+  /* Sidebar dark */
+  --sidebar: 0 0% 4%;
+  --sidebar-foreground: 0 0% 85%;
+  --sidebar-border: 0 0% 10%;
+  --sidebar-primary: 0 75% 30%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 0 5% 10%;
+  --sidebar-accent-foreground: 0 0% 82%;
+  --sidebar-ring: 0 75% 30%;
+  
+  /* Popover */
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 88%;
+  --popover-border: 0 0% 12%;
+  
+  /* Primary - Deep crimson red */
+  --primary: 0 75% 28%;
+  --primary-foreground: 0 0% 98%;
+  
+  /* Secondary - Cold steel blue */
+  --secondary: 210 30% 12%;
+  --secondary-foreground: 210 10% 85%;
+  
+  /* Muted */
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 55%;
+  
+  /* Accent - mysterious blue */
+  --accent: 210 40% 15%;
+  --accent-foreground: 210 15% 85%;
+  
+  /* Destructive */
+  --destructive: 0 85% 30%;
+  --destructive-foreground: 0 5% 98%;
+  
+  --input: 0 0% 18%;
+  --ring: 0 75% 35%;
+  
+  /* Chart colors */
+  --chart-1: 0 70% 45%;
+  --chart-2: 210 60% 50%;
+  --chart-3: 280 50% 45%;
+  --chart-4: 30 60% 50%;
+  --chart-5: 160 50% 40%;
+  
+  /* Typography */
+  --font-sans: 'Cairo', sans-serif;
+  --font-serif: 'Cairo', serif;
+  --font-mono: 'Cairo', monospace;
+  
+  --radius: .5rem;
+  
+  /* Shadows for dark theme */
+  --shadow-2xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.40);
+  --shadow-xs: 0px 2px 6px 0px hsl(0 0% 0% / 0.50);
+  --shadow-sm: 0px 2px 8px 0px hsl(0 0% 0% / 0.45), 0px 1px 3px -1px hsl(0 0% 0% / 0.50);
+  --shadow: 0px 3px 10px 0px hsl(0 0% 0% / 0.50), 0px 2px 4px -1px hsl(0 0% 0% / 0.55);
+  --shadow-md: 0px 4px 12px 0px hsl(0 0% 0% / 0.55), 0px 3px 6px -1px hsl(0 0% 0% / 0.60);
+  --shadow-lg: 0px 6px 16px 0px hsl(0 0% 0% / 0.60), 0px 4px 8px -1px hsl(0 0% 0% / 0.65);
+  --shadow-xl: 0px 8px 20px 0px hsl(0 0% 0% / 0.65), 0px 6px 10px -1px hsl(0 0% 0% / 0.70);
+  --shadow-2xl: 0px 10px 25px 0px hsl(0 0% 0% / 0.75);
+  
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  
+  /* Horror glow colors */
+  --glow-red: 0 75% 40%;
+  --glow-blue: 210 80% 45%;
+  --fog-color: rgba(255, 255, 255, 0.03);
+  
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+/* Force dark mode - no light theme for this horror experience */
+.dark {
+  --button-outline: rgba(255,255,255, .08);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 8;
+  --elevate-1: rgba(255,255,255, .03);
+  --elevate-2: rgba(255,255,255, .06);
+  --background: 0 0% 2%;
+  --foreground: 0 0% 90%;
+  --border: 0 0% 12%;
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 88%;
+  --card-border: 0 0% 10%;
+  --sidebar: 0 0% 4%;
+  --sidebar-foreground: 0 0% 85%;
+  --sidebar-border: 0 0% 10%;
+  --sidebar-primary: 0 75% 30%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 0 5% 10%;
+  --sidebar-accent-foreground: 0 0% 82%;
+  --sidebar-ring: 0 75% 30%;
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 88%;
+  --popover-border: 0 0% 12%;
+  --primary: 0 75% 28%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 210 30% 12%;
+  --secondary-foreground: 210 10% 85%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 55%;
+  --accent: 210 40% 15%;
+  --accent-foreground: 210 15% 85%;
+  --destructive: 0 85% 30%;
+  --destructive-foreground: 0 5% 98%;
+  --input: 0 0% 18%;
+  --ring: 0 75% 35%;
+  --shadow-2xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.40);
+  --shadow-xs: 0px 2px 6px 0px hsl(0 0% 0% / 0.50);
+  --shadow-sm: 0px 2px 8px 0px hsl(0 0% 0% / 0.45), 0px 1px 3px -1px hsl(0 0% 0% / 0.50);
+  --shadow: 0px 3px 10px 0px hsl(0 0% 0% / 0.50), 0px 2px 4px -1px hsl(0 0% 0% / 0.55);
+  --shadow-md: 0px 4px 12px 0px hsl(0 0% 0% / 0.55), 0px 3px 6px -1px hsl(0 0% 0% / 0.60);
+  --shadow-lg: 0px 6px 16px 0px hsl(0 0% 0% / 0.60), 0px 4px 8px -1px hsl(0 0% 0% / 0.65);
+  --shadow-xl: 0px 8px 20px 0px hsl(0 0% 0% / 0.65), 0px 6px 10px -1px hsl(0 0% 0% / 0.70);
+  --shadow-2xl: 0px 10px 25px 0px hsl(0 0% 0% / 0.75);
+  
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground overflow-x-hidden;
+    background: linear-gradient(180deg, hsl(0 0% 2%) 0%, hsl(0 0% 0%) 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Horror Visual Effects */
+@layer utilities {
+  /* Hide ugly search cancel button in Chrome */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  /* Fog animation */
+  .fog-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: 
+      radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(255, 255, 255, 0.015) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(139, 0, 0, 0.02) 0%, transparent 60%);
+    animation: fog-drift 20s ease-in-out infinite;
+  }
+
+  @keyframes fog-drift {
+    0%, 100% {
+      opacity: 0.6;
+      transform: translateX(0) translateY(0);
+    }
+    25% {
+      opacity: 0.8;
+      transform: translateX(2%) translateY(-1%);
+    }
+    50% {
+      opacity: 0.5;
+      transform: translateX(-1%) translateY(1%);
+    }
+    75% {
+      opacity: 0.7;
+      transform: translateX(1%) translateY(-0.5%);
+    }
+  }
+
+  /* Vignette effect */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+  }
+
+  /* Glitch effect */
+  .glitch-text {
+    position: relative;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch-text::before {
+    color: hsl(0 75% 50%);
+    animation: glitch-1 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+
+  .glitch-text::after {
+    color: hsl(210 80% 50%);
+    animation: glitch-2 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+
+  @keyframes glitch-1 {
+    0%, 100% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      transform: translate(-2px, -2px);
+    }
+    60% {
+      transform: translate(2px, 2px);
+    }
+    80% {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @keyframes glitch-2 {
+    0%, 100% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(2px, -2px);
+    }
+    40% {
+      transform: translate(2px, 2px);
+    }
+    60% {
+      transform: translate(-2px, -2px);
+    }
+    80% {
+      transform: translate(-2px, 2px);
+    }
+  }
+
+  /* Flicker animation */
+  .flicker {
+    animation: flicker 4s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% {
+      opacity: 1;
+    }
+    41.99% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 0.92;
+    }
+    43% {
+      opacity: 1;
+    }
+    43.99% {
+      opacity: 1;
+    }
+    44% {
+      opacity: 0.95;
+    }
+    44.5% {
+      opacity: 1;
+    }
+    77.99% {
+      opacity: 1;
+    }
+    78% {
+      opacity: 0.9;
+    }
+    78.5% {
+      opacity: 1;
+    }
+  }
+
+  /* Breathing glow animation */
+  .glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(0 75% 25% / 0.4), 0 0 40px hsl(0 75% 20% / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(0 75% 30% / 0.6), 0 0 60px hsl(0 75% 25% / 0.3);
+    }
+  }
+
+  /* Text glow */
+  .text-glow-red {
+    text-shadow: 0 0 10px hsl(0 75% 40% / 0.5), 0 0 20px hsl(0 75% 30% / 0.3);
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 10px hsl(210 80% 45% / 0.5), 0 0 20px hsl(210 80% 35% / 0.3);
+  }
+
+  /* Fade in from darkness */
+  .fade-in-darkness {
+    animation: fade-in-darkness 1.2s ease-out forwards;
+  }
+
+  @keyframes fade-in-darkness {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      filter: blur(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  /* Question reveal animation with glitch */
+  .question-reveal {
+    animation: question-reveal 1.5s ease-out forwards;
+  }
+
+  @keyframes question-reveal {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+      filter: blur(8px);
+    }
+    30% {
+      opacity: 0.5;
+      transform: translateY(15px) translateX(-3px);
+      filter: blur(4px);
+    }
+    35% {
+      transform: translateY(15px) translateX(3px);
+    }
+    40% {
+      transform: translateY(15px) translateX(-2px);
+    }
+    45% {
+      transform: translateY(15px) translateX(0);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) translateX(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Floating shadows in background */
+  .floating-shadow {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 0, 0, 0.08) 0%, transparent 70%);
+    animation: float 15s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) translateX(0) scale(1);
+    }
+    25% {
+      transform: translateY(-20px) translateX(10px) scale(1.05);
+    }
+    50% {
+      transform: translateY(-10px) translateX(-15px) scale(0.95);
+    }
+    75% {
+      transform: translateY(-25px) translateX(5px) scale(1.02);
+    }
+  }
+
+  /* Horror button styling */
+  .horror-button {
+    position: relative;
+    overflow: visible;
+    transition: all 0.4s ease;
+  }
+
+  .horror-button::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(0 75% 30%) 0%, hsl(210 60% 25%) 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .horror-button:hover::before {
+    opacity: 1;
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Slow cinematic scale on hover */
+  .cinematic-hover {
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .cinematic-hover:hover {
+    transform: scale(1.02);
+  }
+
+  /* Line height for Arabic text */
+  .arabic-leading {
+    line-height: 1.9;
+  }
+}
